@@ -1033,10 +1033,96 @@ position:absolute;top:2px;right:calc(50% - 25px);min-width:15px;height:15px;padd
 }
 
 }
+
+/* WYK DELIVERY — disponibilité tactile + proportions iPhone */
+.topbar{min-height:82px;padding-inline:clamp(16px,3vw,38px);gap:16px}
+.top-actions{margin-left:auto;gap:12px}
+.availability{min-height:58px!important;padding:7px 10px 7px 17px!important;border-radius:19px!important;display:flex!important;align-items:center;gap:15px!important;background:#eaf8f0!important;border:1px solid #d4efdf!important;color:#146b49!important;box-shadow:0 5px 16px rgba(22,132,91,.08);text-align:left;min-width:190px;transition:background .28s,border-color .28s,box-shadow .28s,transform .2s!important}
+.availability:hover{box-shadow:0 8px 22px rgba(22,132,91,.13);transform:translateY(-1px)}
+.availability:active{transform:scale(.97)}
+.availability .availability-copy{display:flex;flex-direction:column;gap:1px;line-height:1.2;flex:1}
+.availability .availability-copy strong{font-size:14px;font-weight:750;letter-spacing:-.02em}
+.availability .availability-copy small{font-size:10px;font-weight:550;opacity:.75}
+.availability .switch-track{width:49px;height:29px;flex:0 0 49px;padding:3px;border-radius:999px;background:#22a06b;display:flex;align-items:center;justify-content:flex-end;box-shadow:inset 0 1px 3px rgba(0,0,0,.13);transition:background .28s ease}
+.availability .switch-track i{display:block;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.availability.off{background:#f1f2f4!important;border-color:#e3e5e9!important;color:#666d78!important;box-shadow:none}
+.availability.off .switch-track{background:#aeb3bc;justify-content:flex-start}
+.availability.off .switch-track i{transform:translateX(0)}
+.availability:not(.off) .switch-track i{transform:translateX(0)}
+.availability:not(.off)::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#22a06b;right:71px;top:10px;opacity:0;animation:availabilityPulse 2.4s ease-out infinite}
+.availability{position:relative}
+.availability::before{display:none!important;content:none!important}
+@keyframes availabilityPulse{0%{transform:scale(.7);opacity:.65}75%,100%{transform:scale(2.8);opacity:0}}
+.side-user-name{font-size:13px;font-weight:750;color:#242832;margin-bottom:10px}
+.side-refresh-wrap{margin-top:12px}
+.side-refresh-wrap .icon-btn{width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;font-size:12px}
+.side-refresh-wrap .icon-btn::after{content:'Actualiser les données';font-weight:700}
+.welcome .welcome-line{align-items:center}
+.hero-refresh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:700;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap}
+.hero-refresh:hover{background:rgba(255,255,255,.2)}
+/* Plus d'aisance et de lisibilité sur tous les écrans */
+body{font-size:16px;line-height:1.58}
+.main{padding-top:38px}
+.panel{padding:29px}
+.section-title h3{font-size:17px}
+.section-title span,.metric-top{font-size:13px}
+.k{min-height:150px;padding:23px}
+.k b{font-size:34px}
+.metric-note{font-size:12px}
+.metric-icon{width:43px;height:43px;border-radius:16px}
+.mission-card{padding:24px}
+.mission-zone{font-size:20px}
+.mission-meta{font-size:13px;gap:10px}
+.meta-chip{padding:9px 12px;border-radius:13px}
+.btn,.b{min-height:48px;padding:13px 18px;font-size:13px;border-radius:16px}
+.field,input,select,textarea{font-size:16px;min-height:49px;padding:14px 16px}
+.sub{font-size:15px}
+.page-head h1,.page-head h2{font-size:clamp(29px,2.5vw,37px)}
+.bottom-nav button{font-size:11px;min-height:56px}
+.bottom-nav .nav-ico .icon{width:22px;height:22px}
+@media(max-width:900px){.topbar{min-height:78px}}
+@media(max-width:680px){
+ .topbar{min-height:76px;padding:0 14px;gap:8px}
+ .brand{font-size:15px;gap:8px}
+ .brand img{width:43px;height:43px}
+ .brand small{font-size:9px}
+ .availability{min-width:0;min-height:52px!important;padding:6px 7px 6px 11px!important;gap:8px!important;border-radius:17px!important}
+ .availability .availability-copy strong{font-size:12px}
+ .availability .availability-copy small{font-size:9px;max-width:94px}
+ .availability .switch-track{width:43px;height:26px;flex-basis:43px}
+ .availability .switch-track i{width:20px;height:20px}
+ .availability:not(.off)::after{right:57px;top:8px}
+ .main{padding:23px 16px 38px}
+ .page-head h1,.page-head h2{font-size:28px}
+ .sub{font-size:14px;line-height:1.55}
+ .panel{padding:21px;border-radius:24px}
+ .metrics{gap:12px}
+ .k{min-height:132px;padding:17px;border-radius:22px}
+ .k b{font-size:29px;margin-top:12px}
+ .metric-top{font-size:11px}
+ .metric-icon{width:37px;height:37px;border-radius:14px}
+ .metric-note{font-size:11px}
+ .welcome{padding:24px 21px}
+ .welcome-line{align-items:flex-start!important;flex-direction:row!important;gap:12px}
+ .welcome h1{font-size:27px}
+ .welcome p{font-size:14px;max-width:245px}
+ .hero-refresh{padding:11px;border-radius:14px;font-size:0;min-width:44px;min-height:44px;justify-content:center}
+ .hero-refresh .icon{width:20px;height:20px}
+ .mission-card{padding:19px;border-radius:22px}
+ .mission-zone{font-size:18px}
+ .mission-ref,.mission-meta{font-size:12px}
+ .btn,.b{min-height:49px;font-size:13px}
+ .section-title h3{font-size:16px}
+ .bottom-nav{left:12px;right:12px;bottom:calc(9px + env(safe-area-inset-bottom));padding:9px 7px;border-radius:25px}
+ .bottom-nav button{min-height:55px;font-size:10px;gap:5px}
+ .bottom-nav .nav-ico .icon{width:21px;height:21px}
+}
+@media(prefers-reduced-motion:reduce){.availability:not(.off)::after{animation:none}}
+
 </style></head>
 <body><div class="shell">
-<aside class="sidebar" id="sidebar" hidden><div class="side-brand"><img src="wyk-logo-transparent.png" alt="WYK"><div><b>WYK Livraison</b><small>Espace livreur</small></div></div><div class="side-label">ESPACE DE TRAVAIL</div><nav id="sideNav"></nav><div class="side-bottom"><b>WYK · Réseau de livraison</b>Votre espace professionnel sécurisé.</div></aside>
-<header class="topbar"><div class="brand"><img src="wyk-logo-transparent.png" alt="WYK"><span>WYK Livraison<small>Espace livreur</small></span></div><div class="top-actions"><span id="topName" class="desktop-only" style="font-size:12px;color:#737985;font-weight:700"></span><button id="dispo" class="availability" hidden></button><button id="refreshTop" class="icon-btn" title="Actualiser" aria-label="Actualiser" hidden><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg></button></div></header>
+<aside class="sidebar" id="sidebar" hidden><div class="side-brand"><img src="wyk-logo-transparent.png" alt="WYK"><div><b>WYK Livraison</b><small>Espace livreur</small></div></div><div class="side-label">ESPACE DE TRAVAIL</div><nav id="sideNav"></nav><div class="side-bottom"><div class="side-user-name" id="topName"></div><b>WYK · Réseau de livraison</b>Votre espace professionnel sécurisé.<div class="side-refresh-wrap" id="sideRefresh"></div></div></aside>
+<header class="topbar"><div class="brand"><img src="wyk-logo-transparent.png" alt="WYK"><span>WYK Livraison<small>Espace livreur</small></span></div><div class="top-actions"><button id="dispo" class="availability" type="button" hidden aria-pressed="false" aria-label="Changer votre disponibilité"></button><button id="refreshTop" class="icon-btn" title="Actualiser" aria-label="Actualiser" hidden><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg></button></div></header>
 <main id="m" class="main"></main><nav id="nav" class="bottom-nav" hidden></nav></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script>
 <script>
@@ -1045,6 +1131,7 @@ const h=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let onglet='accueil',filtre='Nouvelles',moi,msgCache=[];
 const btn=(t,a,id,c='')=>`<button class="btn ${c}" data-a="${a}" data-id="${id||''}">${t}</button>`;
 const ICONS={
+  refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"',
   home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   package:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/>',
   map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/>',
@@ -1081,11 +1168,11 @@ function drawNav(){
   $('sideNav').innerHTML=navItems.map(([k,iconName,label])=>`<button type="button" data-a="onglet" data-id="${k}" class="${k===onglet?'active':''}">${ico(iconName,19)}<span>${label}</span></button>`).join('');
 }
 async function voir(){const {data:{session}}=await db.auth.getSession();if(!session)return connexion();const r=await db.from('livreurs').select('*').maybeSingle();if(r.error)return $('m').innerHTML=`<div class="panel">Erreur de chargement : ${h(r.error.message)}</div>`;moi=r.data;if(!moi||!moi.actif){await db.auth.signOut();return connexion('Ce compte n’est pas encore activé par l’administration WYK.')}
-$('dispo').hidden=$('nav').hidden=$('refreshTop').hidden=false;$('sidebar').hidden=false;$('topName').textContent=moi.nom||'Livreur';$('dispo').textContent=moi.disponible?'Disponible':'Indisponible';$('dispo').classList.toggle('off',!moi.disponible);drawNav();
+$('dispo').hidden=$('nav').hidden=$('refreshTop').hidden=false;$('sidebar').hidden=false;$('topName').textContent=moi.nom||'Livreur';$('dispo').innerHTML=`<span class="availability-copy"><strong>${moi.disponible?'Disponible':'Indisponible'}</strong><small>${moi.disponible?'Prêt à recevoir des missions':'Réception suspendue'}</small></span><span class="switch-track" aria-hidden="true"><i></i></span>`;$('dispo').classList.toggle('off',!moi.disponible);$('dispo').setAttribute('aria-pressed',String(!!moi.disponible));$('sideRefresh').appendChild($('refreshTop'));drawNav();
 const [o,q,msg]=await Promise.all([db.rpc('offres'),db.from('missions').select('*').order('cree_le',{ascending:false}).limit(500),db.from('messages').select('*').order('le',{ascending:false}).limit(30)]);const err=o.error||q.error||msg.error;if(err)return $('m').innerHTML=`<div class="panel">Impossible de charger les données : ${h(err.message)}</div>`;msgCache=msg.data||[];
 let vu='';try{vu=localStorage.vu||'';if(onglet==='notifications'||onglet==='profil')localStorage.vu=new Date().toISOString()}catch(_){}const non=msgCache.filter(m=>m.de_admin&&new Date(m.le)>new Date(vu||0)).length;window.nonLues=non;drawNav();
 const fin=c=>['livree','annulee'].includes(c.statut),cours=q.data.filter(c=>!fin(c)),ok=q.data.filter(c=>c.statut=='livree');const depuis=d=>ok.filter(c=>new Date(c.livre_le)>=d);const J=new Date();J.setHours(0,0,0,0);const S=new Date(J);S.setDate(J.getDate()-(J.getDay()+6)%7);const M=new Date(J.getFullYear(),J.getMonth(),1);const somme=l=>htg(l.reduce((t,c)=>t+Number(c.remuneration||0),0));const niveau=ok.length>=300?'Élite':ok.length>=100?'Expert':ok.length>=25?'Confirmé':'Débutant';let x='';
-if(onglet=='accueil')x=`<section class="panel welcome"><div class="welcome-line"><div><div class="eyebrow">VOTRE ESPACE DE LIVRAISON</div><h1>Bonjour ${h((moi.nom||'').split(' ')[0])}</h1><p>Voici le résumé de votre activité aujourd'hui.</p></div><span class="pill ${moi.disponible?'':'gray'}"><i class="dot"></i>${moi.disponible?'Prêt à recevoir des missions':'Non disponible'}</span></div></section><div class="metrics">${stat(o.data.length,'Nouvelles missions','package','#fff0f2','Dans vos zones')}${stat(cours.length,'Missions en cours','box','#eef2ff','À traiter')}${stat(depuis(J).length,'Livrées aujourd’hui','check','#eaf8f1','Bravo pour votre travail')}${stat(cours.filter(c=>c.statut=='probleme').length,'À signaler','alert','#fff5e6','Nécessitent une attention')}</div><div class="content-grid"><section class="panel"><div class="section-title"><h3>Mission à suivre</h3><span>${cours.length} active(s)</span></div>${cours.length?carte(cours[0]):'<div class="empty"><b>Aucune mission en cours</b>Vos nouvelles missions apparaîtront ici.</div>'}</section><section class="panel"><div class="section-title"><h3>Rémunération du jour</h3><span>Depuis minuit</span></div><div class="earning-hero"><small>Total validé aujourd'hui</small><strong>${somme(depuis(J))}</strong></div><div class="section-title"><h3>Activité récente</h3></div><div class="table-list">${q.data.slice(0,5).map(c=>`<div class="table-row"><div><b>${h(c.order_ref||'Commande')}</b><small>${h(c.zone||'Zone non précisée')}</small></div><span class="pill ${c.statut=='livree'?'':'gray'}">${NOMS[c.statut]||c.statut}</span></div>`).join('')||'<div class="empty">Aucune activité récente.</div>'}</div></section></div>`;
+if(onglet=='accueil')x=`<section class="panel welcome"><div class="welcome-line"><div><div class="eyebrow">VOTRE ESPACE DE LIVRAISON</div><h1>Bonjour ${h((moi.nom||'').split(' ')[0])}</h1><p>Voici le résumé de votre activité aujourd'hui.</p></div><button class="hero-refresh" id="refreshHero" type="button" aria-label="Actualiser les données">${ico('refresh',18)} <span>Actualiser</span></button></div></section><div class="metrics">${stat(o.data.length,'Nouvelles missions','package','#fff0f2','Dans vos zones')}${stat(cours.length,'Missions en cours','box','#eef2ff','À traiter')}${stat(depuis(J).length,'Livrées aujourd’hui','check','#eaf8f1','Bravo pour votre travail')}${stat(cours.filter(c=>c.statut=='probleme').length,'À signaler','alert','#fff5e6','Nécessitent une attention')}</div><div class="content-grid"><section class="panel"><div class="section-title"><h3>Mission à suivre</h3><span>${cours.length} active(s)</span></div>${cours.length?carte(cours[0]):'<div class="empty"><b>Aucune mission en cours</b>Vos nouvelles missions apparaîtront ici.</div>'}</section><section class="panel"><div class="section-title"><h3>Rémunération du jour</h3><span>Depuis minuit</span></div><div class="earning-hero"><small>Total validé aujourd'hui</small><strong>${somme(depuis(J))}</strong></div><div class="section-title"><h3>Activité récente</h3></div><div class="table-list">${q.data.slice(0,5).map(c=>`<div class="table-row"><div><b>${h(c.order_ref||'Commande')}</b><small>${h(c.zone||'Zone non précisée')}</small></div><span class="pill ${c.statut=='livree'?'':'gray'}">${NOMS[c.statut]||c.statut}</span></div>`).join('')||'<div class="empty">Aucune activité récente.</div>'}</div></section></div>`;
 else if(onglet=='missions'){const F={Nouvelles:o.data,'À récupérer':cours.filter(c=>c.statut=='acceptee'),'En cours':cours.filter(c=>['recuperee','en_route'].includes(c.statut)),'Problèmes':cours.filter(c=>c.statut=='probleme'),'Historique':q.data.filter(fin)};x=head('GESTION DES LIVRAISONS','Mes missions','Retrouvez vos propositions et suivez chaque livraison.')+`<section class="panel"><div class="filter-row">${Object.keys(F).map(k=>`<button data-a="filtre" data-id="${k}" class="${k==filtre?'active':''}">${k} · ${F[k].length}</button>`).join('')}</div><div class="search"><input id="cherche" placeholder="Rechercher une commande ou une zone…"></div><div id="missionList">${F[filtre].map(carte).join('')||'<div class="empty"><b>Aucune mission dans cette catégorie</b>Revenez consulter vos missions un peu plus tard.</div>'}</div></section>`}
 else if(onglet=='carte'){const zones=Array.isArray(moi.zones)?moi.zones:[];x=head('VOTRE SECTEUR','Mes zones de service','Les secteurs dans lesquels vous pouvez recevoir des missions.')+`<section class="panel"><div class="section-title"><h3>Zones attribuées</h3><span>${zones.length} zone(s)</span></div>${zones.map(z=>`<div class="zone-card"><div><strong>${ico('pin',16)} ${h(z)}</strong><small>${cours.filter(c=>c.zone==z).length} mission(s) active(s) dans ce secteur</small></div><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(z+', Haïti')}" target="_blank" rel="noopener">Voir la carte ↗</a></div>`).join('')||'<div class="empty"><b>Aucune zone attribuée</b>Contactez l’administration WYK pour connaître vos secteurs.</div>'}<div class="notice">Les zones et leurs limites sont définies par l’administration. Elles ne peuvent pas être modifiées depuis cet espace.</div></section>`}
 else if(onglet=='notifications')x=head('CENTRE DE COMMUNICATION','Notifications et annonces','Retrouvez les messages de l’équipe WYK et les informations liées à votre activité.')+`<section class="panel"><div class="section-title"><h3>Messages de l’administration</h3><span>${msgCache.length} élément(s)</span></div>${msgCache.map(m=>`<article class="notice-card"><div class="notice-card-top"><span class="notice-kind">${ico('message',15)} ${h(m.categorie||'Information')}</span><time>${new Date(m.le).toLocaleString('fr-FR')}</time></div><p>${h(m.texte)}</p><small>${m.de_admin?'Équipe WYK':'Votre message'}</small></article>`).join('')||'<div class="empty"><b>Aucune notification</b>Les annonces et réponses de l’administration apparaîtront ici.</div>'}</section>`;
@@ -1096,6 +1183,6 @@ function carte(c){const offre=!c.statut;let x=`<article class="mission-card"><di
 async function reduire(f){const i=await createImageBitmap(f),k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.7))}
 async function action(a,id){if(a=='login'){const {error}=await db.auth.signInWithPassword({email:$('e').value.trim(),password:$('p').value});if(error)return connexion('Connexion refusée : '+error.message)}else if(a=='onglet')onglet=id;else if(a=='sortir'){await db.auth.signOut();moi=null;return connexion()}else if(a=='rafraichir'){}else if(a=='filtre')filtre=id;else if(a=='refuser'){const p=prompt('Motif du refus ?');if(!p)return;const r=await db.rpc('refuser',{m:id,pourquoi:p});if(r.error)alert(r.error.message)}else if(a=='message'){const t=$('txt').value.trim();if(!t)return;const r=await db.from('messages').insert({livreur_id:moi.id,categorie:$('cat').value,texte:t});if(r.error)return alert(r.error.message);alert('Message envoyé à l’administration WYK.')}else if(a=='mdp'){const r=await db.auth.updateUser({password:$('mdp').value});return alert(r.error?r.error.message:'Mot de passe modifié.')}else{let r;if(a=='dispo')r=await db.rpc('disponibilite',{v:!moi.disponible});else if(a=='accepter')r=await db.rpc('accepter',{m:id});else if(a=='livrer'){const code=$('c'+id).value.trim(),nom=$('n'+id).value.trim(),f=$('f'+id).files[0];if(!code||!nom)return alert('Entrez le code et le nom du réceptionnaire.');let photo=null;if(f){const d=new FormData();d.append('file',await reduire(f));d.append('upload_preset',CFG.PRESET);const u=await fetch(`https://api.cloudinary.com/v1_1/${CFG.CLOUD}/image/upload`,{method:'POST',body:d});if(!u.ok)return alert('Photo non envoyée.');photo=(await u.json()).secure_url}r=await db.rpc('livrer',{m:id,saisi:code,nom,photo});if(!r.error&&r.data!='ok')return alert(r.data)}else{const p=a=='probleme'?prompt('Quel problème ? (client injoignable, adresse incorrecte, absent, reporté)'):null;if(a=='probleme'&&!p)return;r=await db.rpc('avancer',{m:id,s:a,pourquoi:p})}if(r?.error||r?.data===false)alert('Action impossible. La commande a peut-être déjà été prise.')}await voir()}
 document.addEventListener('input',e=>{if(e.target.id=='cherche'){const q=e.target.value.toLowerCase();document.querySelectorAll('#missionList .mission-card').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q))}});
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='refreshTop'){await voir();return}b.disabled=true;try{await action(b.id=='dispo'?'dispo':b.dataset.a,b.dataset.id)}catch(err){alert('Une erreur est survenue. Vérifiez votre connexion et réessayez.')}finally{if(b.isConnected)b.disabled=false}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='refreshTop'||b.id=='refreshHero'){await voir();return}b.disabled=true;try{await action(b.id=='dispo'?'dispo':b.dataset.a,b.dataset.id)}catch(err){alert('Une erreur est survenue. Vérifiez votre connexion et réessayez.')}finally{if(b.isConnected)b.disabled=false}});
 setInterval(()=>{if(moi&&!document.hidden)voir()},45000);voir();
 </script></body></html>
