@@ -1,1 +1,1 @@
-window.CFG={SUPABASE_URL:'https://XXXX.supabase.co',SUPABASE_ANON:'CLE_ANON',CLOUD:'NOM_CLOUDINARY',PRESET:'PRESET_NON_SIGNE'};
+window.CFG={SUPABASE_URL:'https://tuquyajpfaxkevpducct.supabase.co',SUPABASE_ANON:'sb_publishable_W4l7aDu3ShGgnbjVbA9Ciw_o0qiA-uT',CLOUD:'wvi92aky',PRESET:'wyk_livraison'};

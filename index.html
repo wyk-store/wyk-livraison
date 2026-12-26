@@ -39,6 +39,11 @@ function carte(c){
  if(c.statut=='en_route')x+=`<input id="c${c.id}" inputmode="numeric" maxlength="4" placeholder="Code du client"><input id="n${c.id}" placeholder="Reçu par"><label>Photo (facultatif)<input id="f${c.id}" type="file" accept="image/*" capture="environment"></label>${btn('Confirmer la livraison','livrer',c.id)}`;
  return x+(c.statut=='probleme'?`<p>Problème signalé : ${h(c.motif)}</p>`:btn('Signaler un problème','probleme',c.id,'s'))+'</article>';
 }
+async function reduire(f){
+ const i=await createImageBitmap(f),k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');
+ c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.7));
+}
 async function action(a,id){
  if(a=='login'){const {error}=await db.auth.signInWithPassword({email:$('e').value,password:$('p').value});if(error)return connexion('Email ou mot de passe incorrect.')}
  else if(a=='onglet')onglet=id;
@@ -49,7 +54,7 @@ async function action(a,id){
   else if(a=='livrer'){
    const code=$('c'+id).value.trim(),nom=$('n'+id).value.trim(),f=$('f'+id).files[0];if(!code||!nom)return alert('Entrez le code et le nom.');
    let photo=null;
-   if(f){const d=new FormData();d.append('file',f);d.append('upload_preset',CFG.PRESET);
+   if(f){const d=new FormData();d.append('file',await reduire(f));d.append('upload_preset',CFG.PRESET);
     const u=await fetch(`https://api.cloudinary.com/v1_1/${CFG.CLOUD}/image/upload`,{method:'POST',body:d});if(!u.ok)return alert('Photo non envoyée.');photo=(await u.json()).secure_url}
    r=await db.rpc('livrer',{m:id,saisi:code,nom,photo});if(!r.error&&r.data!='ok')return alert(r.data);
   }else{const p=a=='probleme'?prompt('Quel problème ? (client injoignable, adresse incorrecte, absent, reporté)'):null;if(a=='probleme'&&!p)return;r=await db.rpc('avancer',{m:id,s:a,pourquoi:p})}
